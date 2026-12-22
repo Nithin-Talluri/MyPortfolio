@@ -788,3 +788,31 @@ button {
 .profile-wrapper {
     position: relative;
 }
+/* 16. CUSTOM 404 ERROR PAGE */
+
+.error-page {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.error-page h1 {
+    font-family: var(--heading-font);
+    font-size: clamp(48px, 8vw, 80px);
+    margin: 20px 0;
+}
+
+.error-page p:not(.eyebrow) {
+    max-width: 450px;
+    color: var(--text-muted);
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.error-page .btn {
+    text-decoration: none;
+}

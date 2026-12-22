@@ -45,19 +45,63 @@ themeToggle.addEventListener("click", () => {
 });
 
 
+
 // 2. MOBILE NAVIGATION
 
 const menuToggle = document.getElementById("menuToggle");
-
 const navLinks = document.getElementById("navLinks");
 
-menuToggle.addEventListener("click", () => {
+if (menuToggle && navLinks) {
 
-    const isOpen = navLinks.classList.toggle("open");
+    const closeMenu = () => {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+    };
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.addEventListener("click", () => {
 
-});
+        const isOpen = navLinks.classList.toggle("open");
+
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+
+    });
+
+    // Close menu after selecting a navigation link
+    navLinks.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", closeMenu);
+
+    });
+
+    // Close menu using the Escape key
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && navLinks.classList.contains("open")) {
+
+            closeMenu();
+            menuToggle.focus();
+
+        }
+
+    });
+
+    // Close menu when clicking outside
+    document.addEventListener("click", event => {
+
+        if (
+            navLinks.classList.contains("open") &&
+            !menuToggle.contains(event.target) &&
+            !navLinks.contains(event.target)
+        ) {
+
+            closeMenu();
+
+        }
+
+    });
+
+}
+
 
 
 // Close mobile menu after selecting a section
