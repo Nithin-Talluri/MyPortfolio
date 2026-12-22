@@ -816,3 +816,71 @@ button {
 .error-page .btn {
     text-decoration: none;
 }
+
+/* 17. GDG CERTIFICATE GALLERY */
+
+.certificate-gallery {
+    margin-top: 90px;
+}
+
+.certificate-gallery .section-heading {
+    margin-bottom: 35px;
+}
+
+.certificate-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.certificate-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.certificate-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.07);
+}
+
+.certificate-card img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    object-fit: contain;
+    background: #ffffff;
+    margin-bottom: 18px;
+}
+
+.certificate-card h4 {
+    font-size: 16px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.certificate-card p {
+    color: var(--text-muted);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+/* Certificate gallery responsive layout */
+
+@media (max-width: 900px) {
+    .certificate-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .certificate-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .certificate-gallery {
+        margin-top: 65px;
+    }
+}
